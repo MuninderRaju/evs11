@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET EVS Mock Test - Part 11 (Bilingual)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f8e9; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #388e3c, #66bb6a); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #c8e6c9; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #a5d6a7; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #388e3c; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #f1f8e9; border-color: #388e3c; }
+        #submit-btn { width: 100%; padding: 15px; background: #388e3c; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #388e3c; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-1: EVS Grand Test - Part 11</h1>
+        <p>మన పరిపాలన - ప్రభుత్వం - రాజ్యాంగం | Our Administration - Government - Constitution</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #1b5e20; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #388e3c;">Civics & Administration Test Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "భారత రాజ్యాంగ పితామహుడు అని ఎవరిని పిలుస్తారు? | Who is known as the Father of the Indian Constitution?",
+            options: ["మహాత్మా గాంధీ", "డా. బి.ఆర్. అంబేద్కర్ | Dr. B.R. Ambedkar", "జవహర్ లాల్ నెహ్రూ", "సర్దార్ పటేల్"],
+            correct: 1
+        },
+        {
+            q: "గ్రామ పంచాయితీకి సర్పంచ్ ను ఎవరు ఎన్నుకుంటారు? | Who elects the Sarpanch of a Gram Panchayat?",
+            options: ["కలెక్టర్", "గ్రామ ప్రజలు (ఓటర్లు) | Village voters", "తహశీల్దార్", "ముఖ్యమంత్రి"],
+            correct: 1
+        },
+        {
+            q: "భారతదేశంలో ఓటు హక్కు పొందే కనీస వయస్సు ఎంత? | What is the minimum age to get voting rights in India?",
+            options: ["16 ఏళ్ళు", "18 ఏళ్ళు | 18 Years", "21 ఏళ్ళు", "25 ఏళ్ళు"],
+            correct: 1
+        },
+        {
+            q: "జిల్లా పరిపాలనకు అత్యున్నత అధికారి ఎవరు? | Who is the highest official for district administration?",
+            options: ["పోలీస్ కమిషనర్", "జిల్లా కలెక్టర్ | District Collector", "జడ్జి", "మున్సిపల్ ఛైర్మన్"],
+            correct: 1
+        },
+        {
+            q: "మండల స్థాయిలో ప్రభుత్వ ఆదాయం మరియు భూమి రికార్డులను చూసే అధికారి? | Official who looks after revenue and land records at the Mandal level?",
+            options: ["MDO", "MRO / తహశీల్దార్", "MEO", "CI"],
+            correct: 1
+        },
+        {
+            q: "భారత రాజ్యాంగం ఎప్పటి నుండి అమలులోకి వచ్చింది? | When did the Indian Constitution come into force?",
+            options: ["1947 ఆగస్టు 15", "1950 జనవరి 26 | Jan 26, 1950", "1949 నవంబర్ 26", "1951 జనవరి 1"],
+            correct: 1
+        },
+        {
+            q: "మన దేశంలో అత్యున్నత న్యాయస్థానం ఏది? | Which is the highest court in our country?",
+            options: ["హైకోర్టు", "సుప్రీం కోర్టు | Supreme Court", "జిల్లా కోర్టు", "లోక్ అదాలత్"],
+            correct: 1
+        },
+        {
+            q: "మున్సిపల్ కార్పొరేషన్ అధిపతిని ఏమని పిలుస్తారు? | What is the head of a Municipal Corporation called?",
+            options: ["ఛైర్మన్", "మేయర్ | Mayor", "కమిషనర్", "కలెక్టర్"],
+            correct: 1
+        },
+        {
+            q: "రాష్ట్ర ప్రభుత్వానికి అధిపతి ఎవరు? | Who is the head of the State Government?",
+            options: ["ప్రధాన మంత్రి", "ముఖ్యమంత్రి | Chief Minister", "గవర్నర్", "రాష్ట్రపతి"],
+            correct: 1
+        },
+        {
+            q: "మన దేశంలో చట్టాలను చేసే సభను ఏమని పిలుస్తారు? | What is the law-making body in our country called?",
+            options: ["న్యాయవ్యవస్థ", "పార్లమెంటు | Parliament", "పోలీస్ వ్యవస్థ", "జిల్లా పరిషత్"],
+            correct: 1
+        },
+        {
+            q: "గ్రామ సభకు ఎవరు అధ్యక్షత వహిస్తారు? | Who presides over the Grama Sabha?",
+            options: ["VRO", "సర్పంచ్ | Sarpanch", "MPDO", "కలెక్టర్"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో ఏది స్థానిక సంస్థల విధి కాదు? (Application) | Which of the following is NOT a duty of local bodies?",
+            options: ["వీధి దీపాలు ఏర్పాటు చేయడం", "శుద్ధమైన త్రాగునీరు అందించడం", "కరెన్సీ నోట్లను ముద్రించడం | Printing currency notes", "పారిశుద్ధ్యం నిర్వహించడం"],
+            correct: 2
+        },
+        {
+            q: "తెలంగాణ రాష్ట్ర మొదటి ముఖ్యమంత్రి ఎవరు? | Who was the first Chief Minister of Telangana State?",
+            options: ["కె. చంద్రశేఖర్ రావు", "ఎ. రేవంత్ రెడ్డి", "వై.ఎస్. రాజశేఖర్ రెడ్డి", "ఎన్.టి. రామారావు"],
+            correct: 0
+        },
+        {
+            q: "మన దేశానికి మొదటి రాష్ట్రపతి ఎవరు? | Who was the first President of India?",
+            options: ["రాధాకృష్ణన్", "డా. రాజేంద్ర ప్రసాద్ | Dr. Rajendra Prasad", "జాకీర్ హుస్సేన్", "అబ్దుల్ కలాం"],
+            correct: 1
+        },
+        {
+            q: "బాలల హక్కుల పరిరక్షణ కోసం పని చేసే హెల్ప్ లైన్ నంబర్? | Help line number for child rights protection?",
+            options: ["100", "101", "108", "1098"],
+            correct: 3
+        },
+        {
+            q: "రాజ్యాంగం ప్రకారం చదువుకోవడం అనేది పిల్లల యొక్క? | According to the constitution, getting an education is a child's?",
+            options: ["బాధ్యత", "ప్రాథమిక హక్కు | Fundamental Right", "అదృష్టం", "కోరిక"],
+            correct: 1
+        },
+        {
+            q: "జిల్లాలో శాంతిభద్రతలను కాపాడే ప్రధాన అధికారి? | Main official responsible for maintaining law and order in a district?",
+            options: ["Collector", "SP (Superintendent of Police)", "DSP", "CI"],
+            correct: 1
+        },
+        {
+            q: "పంచాయితీ కార్యదర్శి (Panchayat Secretary) విధి ఏమిటి? | What is the duty of a Panchayat Secretary?",
+            options: ["ఓట్లు వేయడం", "పంచాయితీ రికార్డులు నిర్వహించడం | Maintaining records", "చట్టాలు చేయడం", "పోలీస్ స్టేషన్ నిర్వహణ"],
+            correct: 1
+        },
+        {
+            q: "రాష్ట్ర శాసనసభకు (MLA) పోటీ చేయడానికి ఉండాల్సిన కనీస వయస్సు? | Minimum age to contest for State Assembly (MLA)?",
+            options: ["18 ఏళ్ళు", "21 ఏళ్ళు", "25 ఏళ్ళు | 25 Years", "35 ఏళ్ళు"],
+            correct: 2
+        },
+        {
+            q: "పౌర సేవలకు సంబంధించి 'మీ-సేవ' (Meeseva) దేనికి ఉదాహరణ? | Meeseva is an example of which type of citizen service?",
+            options: ["ఇ-గవర్నెన్స్ | E-Governance", "నేరుగా మాట్లాడటం", "వ్యాపారం", "వినోదం"],
+            correct: 0
+        },
+        {
+            q: "మన జాతీయ పతాకంలో మధ్యలో ఉండే ధర్మచక్రం ఏ రంగులో ఉంటుంది? | What color is the Dharma Chakra in the center of our National Flag?",
+            options: ["నలుపు", "నీలం | Navy Blue", "ఆకుపచ్చ", "కుంకుమ పువ్వు రంగు"],
+            correct: 1
+        },
+        {
+            q: "భారత రాజ్యాంగం ఎన్ని ప్రాథమిక హక్కులను కల్పించింది? | How many fundamental rights are provided by the Indian Constitution?",
+            options: ["4", "5", "6", "10"],
+            correct: 2
+        },
+        {
+            q: "కింది వాటిలో గ్రామ పంచాయితీకి ఆదాయ వనరు ఏది? | Which is a source of income for Gram Panchayat?",
+            options: ["పన్నులు (ఇంటి పన్ను మొదలైనవి) | Taxes", "ప్రభుత్వ గ్రాంట్లు | Govt Grants", "పై రెండూ | Both", "ఏదీ కాదు"],
+            correct: 2
+        },
+        {
+            q: "మండల పరిషత్ అభివృద్ధి అధికారిని ఏమని పిలుస్తారు? | What is the Mandal Parishad Development Officer called?",
+            options: ["MRO", "MPDO", "MEO", "ASO"],
+            correct: 1
+        },
+        {
+            q: "లోక్ సభకు ఎన్నికలు ఎన్ని సంవత్సరాలకు ఒకసారి జరుగుతాయి? | How many years once are Lok Sabha elections held?",
+            options: ["4 ఏళ్ళు", "5 ఏళ్ళు | 5 Years", "6 ఏళ్ళు", "ప్రతి ఏటా"],
+            correct: 1
+        },
+        {
+            q: "వార్డు సభ్యుని ఎన్నిక ఎలా జరుగుతుంది? | How is a Ward Member elected?",
+            options: ["నామినేషన్ ద్వారా", "వార్డు ఓటర్ల ద్వారా రహస్య ఓటింగ్ | Secret ballot by ward voters", "సర్పంచ్ ఎంపిక చేస్తారు", "కలెక్టర్ ఎంపిక చేస్తారు"],
+            correct: 1
+        },
+        {
+            q: "భారతదేశం ఎప్పుడు గణతంత్ర దేశంగా అవతరించింది? | When did India become a Republic country?",
+            options: ["1947", "1950", "1956", "1960"],
+            correct: 1
+        },
+        {
+            q: "రాష్ట్ర గవర్నర్ ను ఎవరు నియమిస్తారు? | Who appoints the State Governor?",
+            options: ["ముఖ్యమంత్రి", "రాష్ట్రపతి | President", "ప్రధాన మంత్రి", "సుప్రీం కోర్టు జడ్జి"],
+            correct: 1
+        },
+        {
+            q: "భారత జాతీయ గీతం 'జన గణ మన' రచించినది ఎవరు? | Who wrote the National Anthem 'Jana Gana Mana'?",
+            options: ["బంకిం చంద్ర ఛటర్జీ", "రవీంద్రనాథ్ ఠాగూర్ | Rabindranath Tagore", "పింగళి వెంకయ్య", "శ్రీశ్రీ"],
+            correct: 1
+        },
+        {
+            q: "ఒక వ్యక్తి ట్రాఫిక్ నిబంధనలు ఉల్లంఘిస్తే అతనికి శిక్ష వేసే అధికారం ఎవరికి ఉంది? (Application) | Who has the power to punish a person for violating traffic rules?",
+            options: ["తహశీల్దార్", "న్యాయస్థానం | Court", "సర్పంచ్", "కలెక్టర్"],
+            correct: 1
+        }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time Left: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'None' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
